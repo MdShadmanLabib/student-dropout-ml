@@ -1,0 +1,38 @@
+original_name,name,type,time_point,meaning
+Marital status,marital_status,nominal (6 codes),enrolment,Marital status
+Application mode,application_mode,nominal (18 codes),enrolment,Route of application/admission
+Application order,application_order,ordinal 0-9,enrolment,Preference rank of this course (0 = first choice)
+Course,course,nominal (17 codes),enrolment,Degree programme
+Daytime/evening attendance	,daytime_attendance,binary,enrolment,"1 = daytime, 0 = evening"
+Previous qualification,prev_qualification,nominal (17 codes),enrolment,Highest qualification before enrolling
+Previous qualification (grade),prev_qualification_grade,numeric 0-200,enrolment,Grade of previous qualification
+Nacionality,nationality,nominal (21 codes),enrolment,Nationality
+Mother's qualification,mother_qualification,nominal (29 codes),enrolment,Mother's education level
+Father's qualification,father_qualification,nominal (34 codes),enrolment,Father's education level
+Mother's occupation,mother_occupation,nominal (32 codes),enrolment,Mother's occupation group
+Father's occupation,father_occupation,nominal (46 codes),enrolment,Father's occupation group
+Admission grade,admission_grade,numeric 0-200,enrolment,Admission score
+Displaced,displaced,binary,enrolment,Studies away from home area
+Educational special needs,special_needs,binary,enrolment,Has special educational needs
+Debtor,debtor,binary,undocumented,Owes money to the institution
+Tuition fees up to date,tuition_up_to_date,binary,undocumented,Tuition payments up to date
+Gender,gender,binary,enrolment,"1 = male, 0 = female"
+Scholarship holder,scholarship,binary,enrolment,Holds a scholarship
+Age at enrollment,age_at_enrollment,numeric (years),enrolment,Age when enrolling
+International,international,binary,enrolment,International student
+Curricular units 1st sem (credited),sem1_credited,count,end of semester 1,Units credited from prior study
+Curricular units 1st sem (enrolled),sem1_enrolled,count,end of semester 1,Units enrolled
+Curricular units 1st sem (evaluations),sem1_evaluations,count,end of semester 1,Assessments attempted
+Curricular units 1st sem (approved),sem1_approved,count,end of semester 1,Units passed
+Curricular units 1st sem (grade),sem1_grade,numeric 0-20,end of semester 1,Average grade of passed units
+Curricular units 1st sem (without evaluations),sem1_no_eval,count,end of semester 1,Units with no assessment
+Curricular units 2nd sem (credited),sem2_credited,count,end of semester 2,Units credited
+Curricular units 2nd sem (enrolled),sem2_enrolled,count,end of semester 2,Units enrolled
+Curricular units 2nd sem (evaluations),sem2_evaluations,count,end of semester 2,Assessments attempted
+Curricular units 2nd sem (approved),sem2_approved,count,end of semester 2,Units passed
+Curricular units 2nd sem (grade),sem2_grade,numeric 0-20,end of semester 2,Average grade of passed units
+Curricular units 2nd sem (without evaluations),sem2_no_eval,count,end of semester 2,Units with no assessment
+Unemployment rate,unemployment_rate,numeric (%),enrolment year,National unemployment rate
+Inflation rate,inflation_rate,numeric (%),enrolment year,National inflation rate
+GDP,gdp,numeric (growth %),enrolment year,National GDP growth
+Target,target,nominal (3 classes),end of normal course length,Dropout / Enrolled / Graduate

@@ -1,0 +1,3 @@
+set,rows,dropout_rate,enrolled_share
+train,3539,0.321,0.179
+test,885,0.321,0.18

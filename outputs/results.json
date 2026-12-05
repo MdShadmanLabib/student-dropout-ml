@@ -1,0 +1,40 @@
+{
+  "dataset": {
+    "rows": 4424,
+    "train": 3539,
+    "test": 885,
+    "dropout_rate": 0.3212
+  },
+  "selected_model": "HistGB",
+  "best_params": {
+    "model__min_samples_leaf": 40,
+    "model__max_leaf_nodes": 15,
+    "model__max_iter": 100,
+    "model__learning_rate": 0.1,
+    "model__l2_regularization": 5.0,
+    "model__class_weight": "balanced"
+  },
+  "threshold": 0.1655,
+  "cv_AP_tuned": {
+    "Dummy": 0.3213,
+    "LogReg": 0.8225,
+    "RandomForest": 0.8223,
+    "HistGB": 0.8225,
+    "LogReg (tuned)": 0.8236,
+    "RandomForest (tuned)": 0.8254,
+    "HistGB (tuned)": 0.8286
+  },
+  "test": {
+    "AP": 0.8138,
+    "ROC_AUC": 0.8817,
+    "recall": 0.9296,
+    "precision": 0.4916,
+    "F2": 0.789
+  },
+  "test_confusion_matrix": {
+    "TN": 328,
+    "FP": 273,
+    "FN": 20,
+    "TP": 264
+  }
+}

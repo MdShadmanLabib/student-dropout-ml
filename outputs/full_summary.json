@@ -1,0 +1,496 @@
+{
+  "headline": {
+    "dataset": {
+      "rows": 4424,
+      "train": 3539,
+      "test": 885,
+      "dropout_rate": 0.3212
+    },
+    "selected_model": "HistGB",
+    "best_params": {
+      "model__min_samples_leaf": 40,
+      "model__max_leaf_nodes": 15,
+      "model__max_iter": 100,
+      "model__learning_rate": 0.1,
+      "model__l2_regularization": 5.0,
+      "model__class_weight": "balanced"
+    },
+    "threshold": 0.1655,
+    "cv_AP_tuned": {
+      "Dummy": 0.3213,
+      "LogReg": 0.8225,
+      "RandomForest": 0.8223,
+      "HistGB": 0.8225,
+      "LogReg (tuned)": 0.8236,
+      "RandomForest (tuned)": 0.8254,
+      "HistGB (tuned)": 0.8286
+    },
+    "test": {
+      "AP": 0.8138,
+      "ROC_AUC": 0.8817,
+      "recall": 0.9296,
+      "precision": 0.4916,
+      "F2": 0.789
+    },
+    "test_confusion_matrix": {
+      "TN": 328,
+      "FP": 273,
+      "FN": 20,
+      "TP": 264
+    }
+  },
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "imbalanced-learn": "0.14.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "protocol": {
+    "seed": 42,
+    "test_size": 0.2,
+    "cv": "RepeatedStratifiedKFold(5x3)",
+    "primary_metric": "average_precision",
+    "decision_metric": "F2"
+  },
+  "best_params": {
+    "LogReg": {
+      "model__C": 0.3,
+      "model__l1_ratio": 0.0
+    },
+    "RandomForest": {
+      "model__n_estimators": 500,
+      "model__min_samples_leaf": 1,
+      "model__max_features": "sqrt",
+      "model__max_depth": 20,
+      "model__class_weight": "balanced_subsample"
+    },
+    "HistGB": {
+      "model__min_samples_leaf": 40,
+      "model__max_leaf_nodes": 15,
+      "model__max_iter": 100,
+      "model__learning_rate": 0.1,
+      "model__l2_regularization": 5.0,
+      "model__class_weight": "balanced"
+    }
+  },
+  "e3_cv": [
+    {
+      "experiment": "Dummy",
+      "AP_mean": 0.3213,
+      "AP_sd": 0.0007,
+      "ROC_AUC_mean": 0.5,
+      "ROC_AUC_sd": 0.0,
+      "F2_mean": 0.0,
+      "F2_sd": 0.0,
+      "Recall_mean": 0.0,
+      "Recall_sd": 0.0,
+      "Precision_mean": 0.0,
+      "Precision_sd": 0.0,
+      "BalAcc_mean": 0.5,
+      "BalAcc_sd": 0.0,
+      "seen_AP_mean": 0.3213,
+      "fit_seconds": 1.8
+    },
+    {
+      "experiment": "LogReg",
+      "AP_mean": 0.8225,
+      "AP_sd": 0.0239,
+      "ROC_AUC_mean": 0.8789,
+      "ROC_AUC_sd": 0.0152,
+      "F2_mean": 0.7521,
+      "F2_sd": 0.0266,
+      "Recall_mean": 0.7701,
+      "Recall_sd": 0.0321,
+      "Precision_mean": 0.6892,
+      "Precision_sd": 0.0266,
+      "BalAcc_mean": 0.8026,
+      "BalAcc_sd": 0.0178,
+      "seen_AP_mean": 0.8492,
+      "fit_seconds": 0.8
+    },
+    {
+      "experiment": "RandomForest",
+      "AP_mean": 0.8223,
+      "AP_sd": 0.0207,
+      "ROC_AUC_mean": 0.8797,
+      "ROC_AUC_sd": 0.0147,
+      "F2_mean": 0.7252,
+      "F2_sd": 0.0277,
+      "Recall_mean": 0.7197,
+      "Recall_sd": 0.0316,
+      "Precision_mean": 0.7489,
+      "Precision_sd": 0.022,
+      "BalAcc_mean": 0.8027,
+      "BalAcc_sd": 0.0173,
+      "seen_AP_mean": 1.0,
+      "fit_seconds": 10.0
+    },
+    {
+      "experiment": "HistGB",
+      "AP_mean": 0.8225,
+      "AP_sd": 0.0234,
+      "ROC_AUC_mean": 0.8746,
+      "ROC_AUC_sd": 0.0165,
+      "F2_mean": 0.7169,
+      "F2_sd": 0.031,
+      "Recall_mean": 0.71,
+      "Recall_sd": 0.0369,
+      "Precision_mean": 0.7476,
+      "Precision_sd": 0.0187,
+      "BalAcc_mean": 0.7982,
+      "BalAcc_sd": 0.0175,
+      "seen_AP_mean": 0.9997,
+      "fit_seconds": 2.7
+    },
+    {
+      "experiment": "LogReg (tuned)",
+      "AP_mean": 0.8236,
+      "AP_sd": 0.0239,
+      "ROC_AUC_mean": 0.8803,
+      "ROC_AUC_sd": 0.0155,
+      "F2_mean": 0.7529,
+      "F2_sd": 0.0257,
+      "Recall_mean": 0.769,
+      "Recall_sd": 0.0307,
+      "Precision_mean": 0.6961,
+      "Precision_sd": 0.0286,
+      "BalAcc_mean": 0.8047,
+      "BalAcc_sd": 0.0177,
+      "seen_AP_mean": 0.8471,
+      "fit_seconds": 3.1
+    },
+    {
+      "experiment": "RandomForest (tuned)",
+      "AP_mean": 0.8254,
+      "AP_sd": 0.0197,
+      "ROC_AUC_mean": 0.8813,
+      "ROC_AUC_sd": 0.0142,
+      "F2_mean": 0.674,
+      "F2_sd": 0.0297,
+      "Recall_mean": 0.6467,
+      "Recall_sd": 0.0317,
+      "Precision_mean": 0.812,
+      "Precision_sd": 0.0328,
+      "BalAcc_mean": 0.7878,
+      "BalAcc_sd": 0.0187,
+      "seen_AP_mean": 1.0,
+      "fit_seconds": 16.5
+    },
+    {
+      "experiment": "HistGB (tuned)",
+      "AP_mean": 0.8286,
+      "AP_sd": 0.0213,
+      "ROC_AUC_mean": 0.8797,
+      "ROC_AUC_sd": 0.0151,
+      "F2_mean": 0.7386,
+      "F2_sd": 0.0287,
+      "Recall_mean": 0.7432,
+      "Recall_sd": 0.0339,
+      "Precision_mean": 0.7221,
+      "Precision_sd": 0.024,
+      "BalAcc_mean": 0.8037,
+      "BalAcc_sd": 0.0179,
+      "seen_AP_mean": 0.9612,
+      "fit_seconds": 2.1
+    }
+  ],
+  "significance": [
+    {
+      "model_A": "HistGB (tuned)",
+      "model_B": "RandomForest (tuned)",
+      "mean_AP_diff": 0.0031,
+      "t": 0.78,
+      "p_value": 0.4502
+    },
+    {
+      "model_A": "HistGB (tuned)",
+      "model_B": "LogReg (tuned)",
+      "mean_AP_diff": 0.005,
+      "t": 0.87,
+      "p_value": 0.3982
+    },
+    {
+      "model_A": "LogReg (tuned)",
+      "model_B": "LogReg",
+      "mean_AP_diff": 0.0011,
+      "t": 0.73,
+      "p_value": 0.4751
+    },
+    {
+      "model_A": "RandomForest (tuned)",
+      "model_B": "RandomForest",
+      "mean_AP_diff": 0.0032,
+      "t": 1.5,
+      "p_value": 0.1564
+    },
+    {
+      "model_A": "HistGB (tuned)",
+      "model_B": "HistGB",
+      "mean_AP_diff": 0.0061,
+      "t": 1.86,
+      "p_value": 0.0836
+    }
+  ],
+  "e4_imbalance": [
+    {
+      "model": "LogReg",
+      "strategy": "none",
+      "AP_mean": 0.8255,
+      "AP_sd": 0.0227,
+      "Recall_mean": 0.6502
+    },
+    {
+      "model": "LogReg",
+      "strategy": "class weight",
+      "AP_mean": 0.8236,
+      "AP_sd": 0.0239,
+      "Recall_mean": 0.769
+    },
+    {
+      "model": "LogReg",
+      "strategy": "SMOTE-NC",
+      "AP_mean": 0.8134,
+      "AP_sd": 0.0238,
+      "Recall_mean": 0.7388
+    },
+    {
+      "model": "RandomForest",
+      "strategy": "none",
+      "AP_mean": 0.8258,
+      "AP_sd": 0.0203,
+      "Recall_mean": 0.642
+    },
+    {
+      "model": "RandomForest",
+      "strategy": "class weight",
+      "AP_mean": 0.8247,
+      "AP_sd": 0.0198,
+      "Recall_mean": 0.7259
+    },
+    {
+      "model": "RandomForest",
+      "strategy": "SMOTE-NC",
+      "AP_mean": 0.8269,
+      "AP_sd": 0.0212,
+      "Recall_mean": 0.7203
+    },
+    {
+      "model": "HistGB",
+      "strategy": "none",
+      "AP_mean": 0.8301,
+      "AP_sd": 0.021,
+      "Recall_mean": 0.6716
+    },
+    {
+      "model": "HistGB",
+      "strategy": "class weight",
+      "AP_mean": 0.8286,
+      "AP_sd": 0.0213,
+      "Recall_mean": 0.7432
+    },
+    {
+      "model": "HistGB",
+      "strategy": "SMOTE-NC",
+      "AP_mean": 0.8254,
+      "AP_sd": 0.019,
+      "Recall_mean": 0.7144
+    }
+  ],
+  "e5_ablation": [
+    {
+      "model": "HistGB",
+      "variant": "A. Enrolment data only",
+      "AP_mean": 0.6258,
+      "AP_sd": 0.0191,
+      "AP_diff_vs_main": -0.2028,
+      "p_value": 0.0
+    },
+    {
+      "model": "HistGB",
+      "variant": "B. + Semester-1 results (MAIN)",
+      "AP_mean": 0.8286,
+      "AP_sd": 0.0213,
+      "AP_diff_vs_main": null,
+      "p_value": null
+    },
+    {
+      "model": "HistGB",
+      "variant": "C. B without grade-0 fix / engineered ratios",
+      "AP_mean": 0.8255,
+      "AP_sd": 0.0189,
+      "AP_diff_vs_main": -0.003,
+      "p_value": 0.4745
+    },
+    {
+      "model": "HistGB",
+      "variant": "D. B + fee status & debtor (timing undocumented)",
+      "AP_mean": 0.865,
+      "AP_sd": 0.0177,
+      "AP_diff_vs_main": 0.0365,
+      "p_value": 0.0
+    },
+    {
+      "model": "HistGB",
+      "variant": "E. B + Semester-2 results (not yet known)",
+      "AP_mean": 0.8595,
+      "AP_sd": 0.0184,
+      "AP_diff_vs_main": 0.0309,
+      "p_value": 0.0
+    },
+    {
+      "model": "LogReg",
+      "variant": "A. Enrolment data only",
+      "AP_mean": 0.6208,
+      "AP_sd": 0.0219,
+      "AP_diff_vs_main": -0.2027,
+      "p_value": 0.0
+    },
+    {
+      "model": "LogReg",
+      "variant": "B. + Semester-1 results (MAIN)",
+      "AP_mean": 0.8236,
+      "AP_sd": 0.0239,
+      "AP_diff_vs_main": null,
+      "p_value": null
+    },
+    {
+      "model": "LogReg",
+      "variant": "C. B without grade-0 fix / engineered ratios",
+      "AP_mean": 0.8204,
+      "AP_sd": 0.0233,
+      "AP_diff_vs_main": -0.0031,
+      "p_value": 0.1701
+    },
+    {
+      "model": "LogReg",
+      "variant": "D. B + fee status & debtor (timing undocumented)",
+      "AP_mean": 0.8592,
+      "AP_sd": 0.0201,
+      "AP_diff_vs_main": 0.0356,
+      "p_value": 0.0001
+    },
+    {
+      "model": "LogReg",
+      "variant": "E. B + Semester-2 results (not yet known)",
+      "AP_mean": 0.8603,
+      "AP_sd": 0.0217,
+      "AP_diff_vs_main": 0.0367,
+      "p_value": 0.0
+    }
+  ],
+  "e6_cohort": [
+    {
+      "model": "HistGB",
+      "stratified CV AP": "0.829 \u00b1 0.021",
+      "leave-cohort-out AP": "0.822 \u00b1 0.034",
+      "stratified CV ROC-AUC": "0.880 \u00b1 0.015",
+      "leave-cohort-out ROC-AUC": "0.878 \u00b1 0.020"
+    },
+    {
+      "model": "LogReg",
+      "stratified CV AP": "0.824 \u00b1 0.024",
+      "leave-cohort-out AP": "0.823 \u00b1 0.030",
+      "stratified CV ROC-AUC": "0.880 \u00b1 0.015",
+      "leave-cohort-out ROC-AUC": "0.880 \u00b1 0.020"
+    }
+  ],
+  "e8_test_with_ci": [
+    {
+      "metric": "AP",
+      "test_value": 0.814,
+      "ci_low": 0.771,
+      "ci_high": 0.85
+    },
+    {
+      "metric": "ROC_AUC",
+      "test_value": 0.882,
+      "ci_low": 0.856,
+      "ci_high": 0.904
+    },
+    {
+      "metric": "recall",
+      "test_value": 0.93,
+      "ci_low": 0.897,
+      "ci_high": 0.958
+    },
+    {
+      "metric": "precision",
+      "test_value": 0.492,
+      "ci_low": 0.448,
+      "ci_high": 0.535
+    },
+    {
+      "metric": "F2",
+      "test_value": 0.789,
+      "ci_low": 0.757,
+      "ci_high": 0.817
+    }
+  ],
+  "posthoc_all_models": [
+    {
+      "model": "LogReg",
+      "threshold": 0.294,
+      "AP": 0.834,
+      "ROC_AUC": 0.893,
+      "recall": 0.908,
+      "precision": 0.578,
+      "F2": 0.815,
+      "accuracy": 0.758
+    },
+    {
+      "model": "RandomForest",
+      "threshold": 0.186,
+      "AP": 0.81,
+      "ROC_AUC": 0.883,
+      "recall": 0.898,
+      "precision": 0.56,
+      "F2": 0.801,
+      "accuracy": 0.741
+    },
+    {
+      "model": "HistGB",
+      "threshold": 0.166,
+      "AP": 0.814,
+      "ROC_AUC": 0.882,
+      "recall": 0.93,
+      "precision": 0.492,
+      "F2": 0.789,
+      "accuracy": 0.669
+    }
+  ],
+  "subgroup_recall": [
+    {
+      "group": "Female",
+      "dropouts_in_test": 139,
+      "recall": 0.906
+    },
+    {
+      "group": "Male",
+      "dropouts_in_test": 145,
+      "recall": 0.952
+    },
+    {
+      "group": "No scholarship",
+      "dropouts_in_test": 265,
+      "recall": 0.947
+    },
+    {
+      "group": "Scholarship",
+      "dropouts_in_test": 19,
+      "recall": 0.684
+    },
+    {
+      "group": "Age < 21",
+      "dropouts_in_test": 107,
+      "recall": 0.879
+    },
+    {
+      "group": "Age 21+",
+      "dropouts_in_test": 177,
+      "recall": 0.96
+    }
+  ]
+}

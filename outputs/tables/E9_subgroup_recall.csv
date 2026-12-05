@@ -1,0 +1,7 @@
+group,dropouts_in_test,recall
+Female,139,0.906
+Male,145,0.952
+No scholarship,265,0.947
+Scholarship,19,0.684
+Age < 21,107,0.879
+Age 21+,177,0.96

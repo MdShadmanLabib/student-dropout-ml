@@ -1,0 +1,2 @@
+data,AP,ROC_AUC,threshold,flagged_share,recall,precision,F2,balanced_accuracy
+training set (seen),0.95,0.974,0.166,0.589,0.996,0.543,0.853,0.799

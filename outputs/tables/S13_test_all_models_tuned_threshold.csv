@@ -1,0 +1,4 @@
+model,threshold,AP,ROC_AUC,recall,precision,F2,accuracy
+LogReg,0.294,0.834,0.893,0.908,0.578,0.815,0.758
+RandomForest,0.186,0.81,0.883,0.898,0.56,0.801,0.741
+HistGB,0.166,0.814,0.882,0.93,0.492,0.789,0.669

@@ -1,0 +1,5 @@
+,Seen (training),Cross-validated,Unseen test
+AP,0.95,0.826,0.814
+ROC-AUC,0.974,0.881,0.882
+Recall,0.996,0.915,0.93
+Precision,0.543,0.501,0.492

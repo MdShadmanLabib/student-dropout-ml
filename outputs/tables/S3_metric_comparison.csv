@@ -1,0 +1,4 @@
+experiment,AP,ROC-AUC,F2 @0.5,Recall @0.5,Precision @0.5,Balanced acc. @0.5
+LogReg (tuned),0.824,0.88,0.753,0.769,0.696,0.805
+RandomForest (tuned),0.825,0.881,0.674,0.647,0.812,0.788
+HistGB (tuned),0.829,0.88,0.739,0.743,0.722,0.804

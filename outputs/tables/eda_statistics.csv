@@ -1,0 +1,9 @@
+feature,statistic,value,p_value
+sem1_approved,point-biserial r,-0.475,1.6e-198
+admission_grade,point-biserial r,-0.098,5.8e-09
+age_at_enrollment,point-biserial r,0.255,1.3e-53
+prev_qualification_grade,point-biserial r,-0.086,3.2e-07
+tuition_up_to_date,Cramer's V,0.429,1.8e-143
+scholarship,Cramer's V,0.239,6.3e-46
+course,Cramer's V,0.261,3.5e-42
+gender,Cramer's V,0.199,2.8e-32

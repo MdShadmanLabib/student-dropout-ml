@@ -1,0 +1,4 @@
+model,test_AP,test_ROC_AUC,CV_AP
+LogReg,0.834,0.893,0.824
+RandomForest,0.81,0.883,0.825
+HistGB,0.814,0.882,0.829

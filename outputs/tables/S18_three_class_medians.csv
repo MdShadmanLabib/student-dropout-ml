@@ -1,0 +1,4 @@
+target,sem1_approval_rate,sem1_grade_passed,age_at_enrollment
+Dropout,0.33,12.0,23.0
+Enrolled,0.8,12.16,20.0
+Graduate,1.0,13.06,19.0

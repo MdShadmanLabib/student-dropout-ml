@@ -1,0 +1,21 @@
+{
+  "LogReg": {
+    "model__C": 0.3,
+    "model__l1_ratio": 0.0
+  },
+  "RandomForest": {
+    "model__n_estimators": 500,
+    "model__min_samples_leaf": 1,
+    "model__max_features": "sqrt",
+    "model__max_depth": 20,
+    "model__class_weight": "balanced_subsample"
+  },
+  "HistGB": {
+    "model__min_samples_leaf": 40,
+    "model__max_leaf_nodes": 15,
+    "model__max_iter": 100,
+    "model__learning_rate": 0.1,
+    "model__l2_regularization": 5.0,
+    "model__class_weight": "balanced"
+  }
+}

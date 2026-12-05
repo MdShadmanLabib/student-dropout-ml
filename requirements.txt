@@ -1,0 +1,12 @@
+# Exact versions used to produce every number and figure in the report.
+# scikit-learn and imbalanced-learn MUST match (other versions change the results slightly);
+# the other libraries were verified to give identical outputs with the versions on Google Colab.
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+imbalanced-learn==0.14.2
+scipy==1.18.1
+matplotlib==3.11.2
+packaging
+jupyter
+pytest

@@ -1,0 +1,13 @@
+check,rows_or_items_affected,action
+Missing values (all cells),0,None - no imputation needed for raw columns
+Exact duplicate rows,0,None found
+Duplicate feature rows with different targets,0,None found
+Hidden tab / misspelt column names,2,Renamed (section 1.1)
+Grades outside 0-20 or approved > enrolled,0,None found
+Sem-1 grade = 0 (always when 0 units passed),718,"Recoded to missing + indicator (grade undefined, not zero)"
+Sem-1 grade > 0 but < 10 (below pass mark),1,Kept - single plausible value
+Sem-1 enrolled units = 0,180,Kept + flagged; approval rate set to 0
+Age at enrolment outliers (IQR rule),441,Kept - mature students are genuine
+Admission grade outliers (IQR rule),86,Kept - within 0-200 scale
+Nominal codes stored as integers,9,One-hot / native categorical encoding
+Rare category levels (< 20 students),134,Grouped as 'infrequent' inside the pipeline

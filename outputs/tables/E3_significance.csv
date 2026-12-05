@@ -1,0 +1,6 @@
+model_A,model_B,mean_AP_diff,t,p_value
+HistGB (tuned),RandomForest (tuned),0.0031,0.78,0.4502
+HistGB (tuned),LogReg (tuned),0.005,0.87,0.3982
+LogReg (tuned),LogReg,0.0011,0.73,0.4751
+RandomForest (tuned),RandomForest,0.0032,1.5,0.1564
+HistGB (tuned),HistGB,0.0061,1.86,0.0836

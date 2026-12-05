@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "student-dropout-ml"
+version = "1.0.0"
+description = "Early prediction of student dropout after the first semester (UCI dataset 697): a reproducible supervised ML investigation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT (code); data CC BY 4.0 (UCI dataset 697)" }
+authors = [{ name = "MD Shadman Labib" }]
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scikit-learn==1.9.1",
+    "imbalanced-learn==0.14.2",
+    "scipy>=1.13",
+    "matplotlib>=3.8",
+    "packaging",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "jupyter"]
+
+[project.scripts]
+student-dropout-run-all = "src.run_all:main"
+
+[tool.setuptools]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

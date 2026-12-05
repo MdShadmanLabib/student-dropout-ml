@@ -1,0 +1,3 @@
+model,stratified CV AP,leave-cohort-out AP,stratified CV ROC-AUC,leave-cohort-out ROC-AUC
+HistGB,0.829 ± 0.021,0.822 ± 0.034,0.880 ± 0.015,0.878 ± 0.020
+LogReg,0.824 ± 0.024,0.823 ± 0.030,0.880 ± 0.015,0.880 ± 0.020
