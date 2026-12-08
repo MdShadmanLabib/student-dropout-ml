@@ -1,0 +1,4 @@
+# Extra tools for the tests and the notebook (not needed for python -m src.run_all).
+-r requirements.txt
+pytest
+jupyter

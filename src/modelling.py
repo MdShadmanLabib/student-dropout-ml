@@ -12,9 +12,11 @@ so the notebook and `run_all.py` call exactly the same code.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 import time
+from datetime import datetime, timezone
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -193,13 +195,29 @@ def design_figures() -> None:
     save_fig(fig, "S2_equations")
 
 
+def _now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+
+
+def _sha256(path) -> str:
+    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+
+
 class Study:
     """Holds the shared state of the investigation and runs experiments E1-E9 in order."""
 
-    def __init__(self, train_df: pd.DataFrame, test_df: pd.DataFrame):
+    def __init__(self, train_df: pd.DataFrame, test_df: pd.DataFrame, new_log: bool = True):
         self.train_df, self.test_df = train_df, test_df
         self.X_train, self.y_train = features_and_target(train_df)
-        self.X_test, self.y_test = features_and_target(test_df)
+        # The test features and labels stay closed until open_test_set() is called in E8, and that
+        # only works once the final model and threshold have been written to disk (end of E7).
+        self.X_test = self.y_test = None
+        self.test_opened = False
+        config.ensure_dirs()
+        if new_log or not config.TEST_LOG_FILE.exists():   # a full run starts a fresh log
+            config.TEST_LOG_FILE.write_text(
+                f"# Test-set access log, run started {_now()}\n"
+                "# Every use of the 885 held-out test students is recorded below.\n")
         self.cv_store: dict = {}          # the 15 fold AP scores of every evaluated pipeline
         self.n_val = len(self.X_train) // N_SPLITS
         self.n_tr = len(self.X_train) - self.n_val
@@ -226,6 +244,52 @@ class Study:
     def tuned(self, model_name: str, **kw):
         """Fresh copy of a tuned pipeline (requires E2)."""
         return tuned_pipeline(model_name, self.best_params, **kw)
+
+    # ----------------------------------------------------------------------------- test-set lock
+    def freeze_final_settings(self) -> str:
+        """Write the selected model, its settings and the threshold to disk, with a SHA-256 fingerprint.
+
+        Called at the end of E7, i.e. before the test set is opened, so the file shows what was decided
+        using training data only. Returns the fingerprint.
+        """
+        settings = {
+            "written_at": _now(),
+            "selection_rule": "tuned model with the highest mean repeated-CV average precision (E3)",
+            "selected_model": self.final_model_name,
+            "feature_set": MAIN_SET,
+            "hyper_parameters": {k: (v.item() if hasattr(v, "item") else v)
+                                 for k, v in self.best_params[self.final_model_name].items()},
+            "decision_threshold": round(self.threshold, 6),
+            "threshold_rule": "TunedThresholdClassifierCV maximising F2 on inner 5-fold CV (training data only)",
+            "seed": SEED,
+        }
+        config.SETTINGS_FILE.write_text(json.dumps(settings, indent=2, default=str) + "\n")
+        digest = _sha256(config.SETTINGS_FILE)
+        config.SETTINGS_HASH_FILE.write_text(f"{digest}  {config.SETTINGS_FILE.name}\n")
+        self.settings_hash = digest
+        return digest
+
+    def open_test_set(self, purpose: str) -> None:
+        """Release the test features and labels - only if the frozen settings file exists and is unchanged."""
+        if not (config.SETTINGS_FILE.exists() and config.SETTINGS_HASH_FILE.exists()):
+            raise RuntimeError("Test set is locked: run E7 first so the final settings are frozen.")
+        recorded = config.SETTINGS_HASH_FILE.read_text().split()[0]
+        if _sha256(config.SETTINGS_FILE) != recorded:
+            raise RuntimeError("Test set is locked: final_model_settings.json was changed after it was frozen.")
+        frozen = json.loads(config.SETTINGS_FILE.read_text())
+        if frozen["selected_model"] != getattr(self, "final_model_name", None) or \
+                abs(frozen["decision_threshold"] - getattr(self, "threshold", -1)) > 1e-6:
+            raise RuntimeError("Test set is locked: the model in memory differs from the frozen settings.")
+        self.X_test, self.y_test = features_and_target(self.test_df)
+        self.test_opened = True
+        self.log_test_use(f"{purpose} | frozen settings SHA-256 {recorded[:16]}...")
+
+    def log_test_use(self, purpose: str) -> None:
+        """Append one line to outputs/logs/test_set_access.log for every use of the test set."""
+        if not self.test_opened:
+            raise RuntimeError("Test set is locked: open_test_set() has not been called.")
+        with open(config.TEST_LOG_FILE, "a") as fh:
+            fh.write(f"{_now()} | {purpose}\n")
 
     def ttest(self, a: str, b: str):
         return corrected_resampled_ttest(self.cv_store[a], self.cv_store[b], self.n_tr, self.n_val)
@@ -450,11 +514,13 @@ class Study:
             "data": "training set (seen)", "AP": average_precision_score(self.y_train, self.train_proba),
             "ROC_AUC": roc_auc_score(self.y_train, self.train_proba),
             **threshold_metrics(self.y_train, self.train_proba, self.threshold)}]).round(3), "seen_final_model")
+        self.freeze_final_settings()   # written before the test set can be opened
         return e7, seen
 
     # ----------------------------------------------------------------------------- E8
     def e8_test(self):
         """E8 - the single evaluation on the unseen test set, with bootstrap 95% CIs."""
+        self.open_test_set("E8 final evaluation of the frozen model (first use)")
         y_test = self.y_test
         self.test_proba = self.final_model.predict_proba(self.X_test)[:, 1]
         self.test_pred = (self.test_proba >= self.threshold).astype(int)
@@ -471,6 +537,7 @@ class Study:
         print(f"Test set: {len(y_test)} students, {y_test.sum()} dropouts | no-skill AP = {self.dummy_ap:.3f}")
         self.e8 = e8
         # For transparency only (NOT used for selection): every tuned model on the test set.
+        self.log_test_use("E8 post-hoc: all tuned models scored for comparison (selection unchanged)")
         post_hoc, self.test_curves = [], {}
         for name in TUNED_MODELS:
             m = self.tuned(name).fit(self.X_train, self.y_train)
@@ -504,6 +571,7 @@ class Study:
     # ----------------------------------------------------------------------------- E9
     def e9_errors(self):
         """E9 - who is misclassified, recall by student group, and permutation importance (RQ3)."""
+        self.log_test_use("E9 post-hoc: error analysis, subgroup recall and permutation importance")
         a = self.test_df.assign(proba=self.test_proba, pred=self.test_pred)
         a["outcome"] = np.select(
             [(a.dropout == 1) & (a.pred == 1), (a.dropout == 1) & (a.pred == 0), (a.dropout == 0) & (a.pred == 1)],
@@ -669,6 +737,7 @@ class Study:
 
     def posthoc_all_models(self) -> pd.DataFrame:
         """S13 - every tuned model at its own F2-tuned threshold on the test set (NOT used for selection)."""
+        self.log_test_use("S13 post-hoc: every tuned model at its own F2 threshold (selection unchanged)")
         rows, cms = [], {}
         for m in TUNED_MODELS:
             tt = TunedThresholdClassifierCV(self.tuned(m), scoring=f2_scorer, cv=INNER_CV, thresholds=200,
@@ -691,6 +760,7 @@ class Study:
 
     def roc_calibration(self) -> pd.DataFrame:
         """S14 - ROC curves of all models and calibration of the final model on the test set."""
+        self.log_test_use("S14 post-hoc: ROC curves and calibration")
         fig, axes = plt.subplots(1, 2, figsize=(11, 4))
         for m, p in self.test_curves.items():
             fpr, tpr, _ = roc_curve(self.y_test, p)
@@ -735,6 +805,7 @@ class Study:
 
     def fold_scores_and_flags(self):
         """S16 fold-by-fold AP on the shared 15 folds; S17 who is flagged, by three-class outcome."""
+        self.log_test_use("S17 post-hoc: flagged students by original outcome")
         fold_scores = pd.DataFrame({k: v for k, v in self.cv_store.items() if len(v) == N_SPLITS * N_REPEATS})
         fold_scores.index = [f"repeat {i // N_SPLITS + 1}, fold {i % N_SPLITS + 1}" for i in range(len(fold_scores))]
         save_table(fold_scores.round(4), "S16_fold_scores", index=True)
@@ -758,6 +829,7 @@ class Study:
 
     def bootstrap_distributions(self) -> pd.DataFrame:
         """S20 - bootstrap distributions behind the test confidence intervals."""
+        self.log_test_use("S20 post-hoc: bootstrap distributions of the test metrics")
         rng = np.random.default_rng(SEED)
         yt_arr, pp_arr = np.asarray(self.y_test), np.asarray(self.test_proba)
         boot = []
@@ -782,6 +854,7 @@ class Study:
 
     def missed_dropouts(self) -> pd.DataFrame:
         """S21 - the five missed dropouts with the highest semester-1 approval rate."""
+        self.log_test_use("S21 post-hoc: profile of missed dropouts")
         fn = (self.analysis[self.analysis.outcome == "FN"]
               .sort_values(["sem1_approval_rate", "sem1_grade"], ascending=False)
               [["proba", "sem1_enrolled", "sem1_approved", "sem1_approval_rate", "sem1_grade", "age_at_enrollment",
@@ -824,6 +897,7 @@ class Study:
             "protocol": {"seed": SEED, "test_size": config.TEST_SIZE, "cv": f"RepeatedStratifiedKFold({N_SPLITS}x{N_REPEATS})",
                          "primary_metric": "average_precision", "decision_metric": "F2"},
             "best_params": self.best_params,
+            "frozen_settings_sha256": getattr(self, "settings_hash", None),
             "e3_cv": self.e3.round(4).to_dict(orient="records"),
             "significance": self.significance.to_dict(orient="records"),
             "e4_imbalance": self.e4[["model", "strategy", "AP_mean", "AP_sd", "Recall_mean"]].round(4).to_dict(orient="records"),

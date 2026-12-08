@@ -1,0 +1,12 @@
+[PASS] raw data file matches the report - 3ef126de5cefff26...
+[PASS] stratified split recreates the saved train/test files - 3,539 / 885 students
+[PASS] frozen settings file unchanged since E7 - 496546abadf8a13f...
+[PASS] HistGB (tuned) repeated-CV AP - recomputed 0.8286, saved 0.8286
+[PASS] test AP - recomputed 0.8138, saved 0.8138
+[PASS] test ROC_AUC - recomputed 0.8817, saved 0.8817
+[PASS] test recall - recomputed 0.9296, saved 0.9296
+[PASS] test precision - recomputed 0.4916, saved 0.4916
+[PASS] test F2 - recomputed 0.7890, saved 0.7890
+[PASS] test confusion matrix - TN 328, FP 273, FN 20, TP 264
+
+10/10 checks passed.

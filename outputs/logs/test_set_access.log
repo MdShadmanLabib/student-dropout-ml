@@ -1,0 +1,11 @@
+# Test-set access log, run started 2026-12-08 22:35:39 UTC
+# Every use of the 885 held-out test students is recorded below.
+2026-12-08 22:42:23 UTC | E8 final evaluation of the frozen model (first use) | frozen settings SHA-256 496546abadf8a13f...
+2026-12-08 22:42:32 UTC | E8 post-hoc: all tuned models scored for comparison (selection unchanged)
+2026-12-08 22:42:35 UTC | E9 post-hoc: error analysis, subgroup recall and permutation importance
+2026-12-08 22:42:49 UTC | S13 post-hoc: every tuned model at its own F2 threshold (selection unchanged)
+2026-12-08 22:43:01 UTC | S14 post-hoc: ROC curves and calibration
+2026-12-08 22:43:02 UTC | S17 post-hoc: flagged students by original outcome
+2026-12-08 22:43:09 UTC | S20 post-hoc: bootstrap distributions of the test metrics
+2026-12-08 22:43:17 UTC | S21 post-hoc: profile of missed dropouts
+2026-12-08 22:44:03 UTC | scripts/verify_results.py reproducibility check (no model or threshold changed) | frozen settings SHA-256 496546abadf8a13f...

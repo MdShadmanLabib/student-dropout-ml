@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+rootdir: /tmp/work/student-dropout-ml
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 23 items
+
+tests/test_evaluation_and_safeguards.py::test_threshold_metrics_on_a_hand_worked_example PASSED [  4%]
+tests/test_evaluation_and_safeguards.py::test_corrected_ttest_is_more_cautious_than_the_naive_test PASSED [  8%]
+tests/test_evaluation_and_safeguards.py::test_models_that_differ_only_by_noise_are_not_significantly_different PASSED [ 13%]
+tests/test_evaluation_and_safeguards.py::test_bootstrap_interval_is_reproducible_and_contains_the_estimate PASSED [ 17%]
+tests/test_evaluation_and_safeguards.py::test_readable_feature_names PASSED [ 21%]
+tests/test_evaluation_and_safeguards.py::test_enrolment_feature_set_contains_no_later_information PASSED [ 26%]
+tests/test_evaluation_and_safeguards.py::test_smote_categorical_columns_are_the_nominal_and_binary_ones PASSED [ 30%]
+tests/test_evaluation_and_safeguards.py::test_smote_creates_synthetic_students_only_when_fitting PASSED [ 34%]
+tests/test_evaluation_and_safeguards.py::test_cross_validation_is_reproducible PASSED [ 39%]
+tests/test_evaluation_and_safeguards.py::test_macro_economic_columns_identify_ten_intake_cohorts PASSED [ 43%]
+tests/test_evaluation_and_safeguards.py::test_test_set_is_locked_until_settings_are_frozen PASSED [ 47%]
+tests/test_evaluation_and_safeguards.py::test_test_set_opens_after_freezing_and_every_use_is_logged PASSED [ 52%]
+tests/test_evaluation_and_safeguards.py::test_editing_the_frozen_settings_keeps_the_test_set_locked PASSED [ 56%]
+tests/test_evaluation_and_safeguards.py::test_a_different_model_in_memory_keeps_the_test_set_locked PASSED [ 60%]
+tests/test_pipeline.py::test_raw_data_matches_published_version PASSED   [ 65%]
+tests/test_pipeline.py::test_split_is_stratified_reproducible_and_disjoint PASSED [ 69%]
+tests/test_pipeline.py::test_grade_zero_placeholder_is_fixed PASSED      [ 73%]
+tests/test_pipeline.py::test_main_feature_set_excludes_leaky_columns PASSED [ 78%]
+tests/test_pipeline.py::test_every_pipeline_fits_and_predicts_probabilities[Dummy] PASSED [ 82%]
+tests/test_pipeline.py::test_every_pipeline_fits_and_predicts_probabilities[LogReg] PASSED [ 86%]
+tests/test_pipeline.py::test_every_pipeline_fits_and_predicts_probabilities[RandomForest] PASSED [ 91%]
+tests/test_pipeline.py::test_every_pipeline_fits_and_predicts_probabilities[HistGB] PASSED [ 95%]
+tests/test_pipeline.py::test_preprocessing_is_fitted_on_training_data_only PASSED [100%]
+
+============================== 23 passed in 5.55s ==============================

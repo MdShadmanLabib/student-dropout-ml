@@ -1,0 +1,17 @@
+{
+  "written_at": "2026-12-08 22:42:23 UTC",
+  "selection_rule": "tuned model with the highest mean repeated-CV average precision (E3)",
+  "selected_model": "HistGB",
+  "feature_set": "sem1",
+  "hyper_parameters": {
+    "model__min_samples_leaf": 40,
+    "model__max_leaf_nodes": 15,
+    "model__max_iter": 100,
+    "model__learning_rate": 0.1,
+    "model__l2_regularization": 5.0,
+    "model__class_weight": "balanced"
+  },
+  "decision_threshold": 0.165515,
+  "threshold_rule": "TunedThresholdClassifierCV maximising F2 on inner 5-fold CV (training data only)",
+  "seed": 42
+}

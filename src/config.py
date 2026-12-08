@@ -38,12 +38,17 @@ PROCESSED_DIR = ROOT / "data" / "processed"
 OUTPUT_DIR = ROOT / "outputs"
 FIG_DIR = OUTPUT_DIR / "figures"
 TAB_DIR = OUTPUT_DIR / "tables"
+LOG_DIR = OUTPUT_DIR / "logs"
 RAW_FILE = RAW_DIR / "data.csv"
+# Written at the end of E7, before the test set can be opened (see Study.open_test_set)
+SETTINGS_FILE = OUTPUT_DIR / "final_model_settings.json"
+SETTINGS_HASH_FILE = OUTPUT_DIR / "final_model_settings.sha256"
+TEST_LOG_FILE = LOG_DIR / "test_set_access.log"
 
 
 def ensure_dirs() -> None:
     """Create the output folders if they do not exist yet."""
-    for d in (RAW_DIR, PROCESSED_DIR, FIG_DIR, TAB_DIR):
+    for d in (RAW_DIR, PROCESSED_DIR, FIG_DIR, TAB_DIR, LOG_DIR):
         d.mkdir(parents=True, exist_ok=True)
 
 

@@ -1,0 +1,162 @@
+Pipeline run started 2026-12-08 22:35:37 UTC
+Python 3.13.18
+scikit-learn       1.9.1    OK
+imbalanced-learn   0.14.2   OK
+
+=== Data: load, quality checks, stratified split ===
+Loaded data.csv: 4,424 rows x 37 columns | SHA-256 3ef126de5cefff26...
+Byte-identical to the file used in the report: True
+--- Data: load, quality checks, stratified split: done in 0.1 s
+
+=== Data-quality evidence ===
+sem1_grade == 0  <=>  sem1_approved == 0 : True
+Smallest non-zero sem-1 grade: 9.8
+{'min': 17.0, '50%': 20.0, 'max': 70.0}
+--- Data-quality evidence: done in 0.0 s
+
+=== EDA: Figures 1-4 and statistics (training set only) ===
+--- EDA: Figures 1-4 and statistics (training set only): done in 0.7 s
+
+=== EDA: extended figures (training set only) ===
+--- EDA: extended figures (training set only): done in 1.6 s
+
+=== Design figures ===
+--- Design figures: done in 0.3 s
+
+=== E1 default models ===
+--- E1 default models: done in 16.0 s
+
+=== E2 hyper-parameter search ===
+LogReg: 16 settings in 42s | best inner-CV AP 0.824 | {'model__C': 0.3, 'model__l1_ratio': 0.0}
+RandomForest: 40 settings in 151s | best inner-CV AP 0.825 | {'model__n_estimators': 500, 'model__min_samples_leaf': 1, 'model__max_features': 'sqrt', 'model__max_depth': 20, 'model__class_weight': 'balanced_subsample'}
+HistGB: 40 settings in 56s | best inner-CV AP 0.828 | {'model__min_samples_leaf': 40, 'model__max_leaf_nodes': 15, 'model__max_iter': 100, 'model__learning_rate': 0.1, 'model__l2_regularization': 5.0, 'model__class_weight': 'balanced'}
+--- E2 hyper-parameter search: done in 249.1 s
+
+=== E3 default vs tuned + significance tests ===
+--- E3 default vs tuned + significance tests: done in 24.0 s
+
+=== E4 class-imbalance strategies ===
+--- E4 class-imbalance strategies: done in 81.2 s
+
+=== E5 feature-timing ablation ===
+--- E5 feature-timing ablation: done in 28.8 s
+
+=== E6 leave-cohort-out CV ===
+Distinct cohorts in training set: 10
+--- E6 leave-cohort-out CV: done in 2.0 s
+
+=== E7 model selection + F2 threshold (settings frozen) ===
+Selected model: HistGB | tuned threshold = 0.166
+--- E7 model selection + F2 threshold (settings frozen): done in 2.6 s
+Frozen settings: final_model_settings.json, SHA-256 496546abadf8a13ffe0f36adb82d37b5acf4ba45d3529193e1e186ed71e34be9
+
+=== E8 final evaluation on the test set (first use) ===
+Test set: 885 students, 284 dropouts | no-skill AP = 0.321
+--- E8 final evaluation on the test set (first use): done in 11.6 s
+
+=== E9 error analysis and permutation importance (post-hoc) ===
+--- E9 error analysis and permutation importance (post-hoc): done in 6.1 s
+
+=== S3 metric comparison ===
+--- S3 metric comparison: done in 0.1 s
+
+=== S4 threshold trade-off ===
+--- S4 threshold trade-off: done in 0.5 s
+
+=== S5-S6 seen vs CV vs test ===
+Final model on SEEN training data (threshold 0.166)
+              precision    recall  f1-score   support
+
+ Not dropout      0.997     0.603     0.751      2402
+     Dropout      0.543     0.996     0.702      1137
+
+    accuracy                          0.729      3539
+   macro avg      0.770     0.799     0.727      3539
+weighted avg      0.851     0.729     0.736      3539
+
+--- S5-S6 seen vs CV vs test: done in 0.1 s
+
+=== S11 imbalance and cohort chart ===
+--- S11 imbalance and cohort chart: done in 0.2 s
+
+=== S12 learning curves ===
+--- S12 learning curves: done in 7.0 s
+
+=== S13 all models at own threshold (post-hoc) ===
+--- S13 all models at own threshold (post-hoc): done in 12.6 s
+
+=== S14 ROC and calibration (post-hoc) ===
+--- S14 ROC and calibration (post-hoc): done in 0.2 s
+
+=== S15 coefficients and subgroup recall ===
+--- S15 coefficients and subgroup recall: done in 0.7 s
+
+=== S16-S17 fold scores and flags ===
+--- S16-S17 fold scores and flags: done in 0.0 s
+
+=== S19 out-of-fold PR curves ===
+--- S19 out-of-fold PR curves: done in 7.2 s
+
+=== S20 bootstrap distributions (post-hoc) ===
+--- S20 bootstrap distributions (post-hoc): done in 7.8 s
+
+=== S21 missed dropouts (post-hoc) ===
+--- S21 missed dropouts (post-hoc): done in 0.0 s
+
+=== Summaries: results.json, full_summary.json, model_comparison.csv ===
+{
+  "dataset": {
+    "rows": 4424,
+    "train": 3539,
+    "test": 885,
+    "dropout_rate": 0.3212
+  },
+  "selected_model": "HistGB",
+  "best_params": {
+    "model__min_samples_leaf": 40,
+    "model__max_leaf_nodes": 15,
+    "model__max_iter": 100,
+    "model__learning_rate": 0.1,
+    "model__l2_regularization": 5.0,
+    "model__class_weight": "balanced"
+  },
+  "threshold": 0.1655,
+  "cv_AP_tuned": {
+    "Dummy": 0.3213,
+    "LogReg": 0.8225,
+    "RandomForest": 0.8223,
+    "HistGB": 0.8225,
+    "LogReg (tuned)": 0.8236,
+    "RandomForest (tuned)": 0.8254,
+    "HistGB (tuned)": 0.8286
+  },
+  "test": {
+    "AP": 0.8138,
+    "ROC_AUC": 0.8817,
+    "recall": 0.9296,
+    "precision": 0.4916,
+    "F2": 0.789
+  },
+  "test_confusion_matrix": {
+    "TN": 328,
+    "FP": 273,
+    "FN": 20,
+    "TP": 264
+  }
+}
+{'python': '3.13.18', 'numpy': '2.5.3', 'pandas': '3.0.5', 'scikit-learn': '1.9.1', 'imbalanced-learn': '0.14.2', 'scipy': '1.18.1', 'matplotlib': '3.11.2'}
+--- Summaries: results.json, full_summary.json, model_comparison.csv: done in 0.0 s
+
+Test-set uses recorded in outputs/logs/test_set_access.log:
+# Test-set access log, run started 2026-12-08 22:35:39 UTC
+# Every use of the 885 held-out test students is recorded below.
+2026-12-08 22:42:23 UTC | E8 final evaluation of the frozen model (first use) | frozen settings SHA-256 496546abadf8a13f...
+2026-12-08 22:42:32 UTC | E8 post-hoc: all tuned models scored for comparison (selection unchanged)
+2026-12-08 22:42:35 UTC | E9 post-hoc: error analysis, subgroup recall and permutation importance
+2026-12-08 22:42:49 UTC | S13 post-hoc: every tuned model at its own F2 threshold (selection unchanged)
+2026-12-08 22:43:01 UTC | S14 post-hoc: ROC curves and calibration
+2026-12-08 22:43:02 UTC | S17 post-hoc: flagged students by original outcome
+2026-12-08 22:43:09 UTC | S20 post-hoc: bootstrap distributions of the test metrics
+2026-12-08 22:43:17 UTC | S21 post-hoc: profile of missed dropouts
+
+Done in 7.7 min. Outputs written to outputs/
