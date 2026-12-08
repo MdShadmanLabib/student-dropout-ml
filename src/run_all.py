@@ -48,7 +48,7 @@ def main() -> dict:
     study.e5_ablation()
     study.e6_cohorts()
     study.e7_threshold()
-    study.e8_test()          # the ONLY place the test set is used for evaluation
+    study.e8_test()          # first use of the test set: final evaluation (later steps are post-hoc only)
     study.e9_errors()
 
     print("\n[4/4] Supplementary analyses and summaries")

@@ -10,7 +10,7 @@ Supervised machine-learning coursework (BSc Computer Science, Birmingham City Un
 | Task | Binary classification - `Dropout` (1) vs `Graduate` or still `Enrolled` (0) |
 | Data | UCI *Predict Students' Dropout and Academic Success*, 4,424 students × 37 columns |
 | Models | Dummy baseline, Logistic Regression, Random Forest, HistGradientBoosting |
-| Protocol | Stratified 80/20 split; repeated stratified 5×3 CV on the training set; test set used once |
+| Protocol | Stratified 80/20 split; model selection and threshold tuning by repeated stratified 5×3 CV on the training set only; held-out test set for final evaluation, then post-hoc analysis |
 | Primary metric | Average precision (PR-AUC); F2 for the operating threshold |
 | Final model | Tuned HistGradientBoosting, threshold tuned for F2 (0.166) |
 | Unseen test result | AP 0.814 (95 % CI 0.771–0.850), ROC-AUC 0.882, recall 0.930, precision 0.492 |
@@ -24,7 +24,7 @@ student-dropout-ml/
 │   ├── raw/data.csv                    # raw dataset (CC BY 4.0, redistributed with attribution)
 │   └── processed/
 │       ├── train_split.csv             # 3,539 students (80 %, stratified, seed 42)
-│       └── test_split.csv              # 885 students (20 %) - used once, for the final evaluation
+│       └── test_split.csv              # 885 students (20 %) - held out: final evaluation, then post-hoc analysis
 ├── notebooks/
 │   └── student_dropout_analysis.ipynb  # annotated walkthrough: every result, what it means, what it changed
 ├── outputs/
@@ -73,7 +73,7 @@ student-dropout-ml/
 3. Runtime is about 10–15 minutes on the free CPU runtime. Figures and tables are written to
    `student-dropout-ml/outputs/` (see the Colab file browser).
 
-### Option B - local machine (Python ≥ 3.11)
+### Option B - local machine (Python ≥ 3.12)
 ```bash
 git clone https://github.com/MdShadmanLabib/student-dropout-ml.git
 cd student-dropout-ml
@@ -91,7 +91,10 @@ All paths are resolved from the repository root, so the commands work from any f
 * All preprocessing (imputation, scaling, encoding, rare-category grouping, SMOTE-NC) is fitted **inside
   scikit-learn / imbalanced-learn pipelines**, so it only ever learns from the training folds
   (checked by `tests/test_pipeline.py`).
-* The test set (20 %, 885 students) is created once (`data/processed/test_split.csv`) and used once, in E8.
+* Model selection and threshold tuning used training data only. The held-out test set (20 %, 885 students,
+  `data/processed/test_split.csv`) was first used for final evaluation (E8), then for post-hoc analysis
+  (comparison of all tuned models, error analysis, permutation importance, calibration and bootstrap intervals)
+  without changing the selected model or threshold.
 * Verified: `python -m src.run_all` and the notebook both reproduce `outputs/results.json` exactly with the
   versions in `requirements.txt`, and also with Python 3.12 + numpy 2.0.2 + pandas 2.2.2 as long as
   scikit-learn 1.9.1 / imbalanced-learn 0.14.2 are used. With scikit-learn 1.6.1 the tree models differ by

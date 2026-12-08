@@ -7,7 +7,7 @@ name = "student-dropout-ml"
 version = "1.0.0"
 description = "Early prediction of student dropout after the first semester (UCI dataset 697): a reproducible supervised ML investigation."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = { text = "MIT (code); data CC BY 4.0 (UCI dataset 697)" }
 authors = [{ name = "MD Shadman Labib" }]
 dependencies = [

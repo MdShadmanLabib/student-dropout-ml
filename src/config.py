@@ -22,7 +22,8 @@ N_JOBS = -1                  # use every available core (Colab free tier has 2)
 np.random.seed(SEED)
 
 # The two libraries whose versions change the modelling results (verified: other NumPy/pandas
-# versions give identical outputs once these two are pinned). Requires Python >= 3.11.
+# versions give identical outputs once these two are pinned). The full requirements.txt (NumPy 2.5.3,
+# SciPy 1.18.1) requires Python >= 3.12.
 PINNED = {"scikit-learn": "1.9.1", "imbalanced-learn": "0.14.2"}
 
 warnings.filterwarnings("ignore", category=FutureWarning)

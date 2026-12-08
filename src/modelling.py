@@ -4,7 +4,8 @@ All experiments share one protocol, fixed before any model is compared:
 * primary metric - average precision (AP / PR-AUC), informative under class imbalance
   (Saito and Rehmsmeier, 2015); decision metric - F2 (recall weighted x2);
 * identical RepeatedStratifiedKFold(5 x 3, seed 42) folds for every model -> 15 paired scores;
-* the test set is used once, in E8, after every choice is fixed.
+* model selection and threshold tuning use training data only; the held-out test set is first used for
+  final evaluation in E8, then for post-hoc analysis that never changes the selected model or threshold.
 
 The `Study` class keeps the state that the experiments share (data, fold scores, tuned settings),
 so the notebook and `run_all.py` call exactly the same code.
