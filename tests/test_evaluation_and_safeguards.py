@@ -26,7 +26,7 @@ def data():
 
 
 @pytest.fixture
-def sandbox(monkeypatch, tmp_path):
+def temp_outputs(monkeypatch, tmp_path):
     """Point the settings file and the test-access log at a temporary folder, so tests never touch outputs/."""
     monkeypatch.setattr(config, "SETTINGS_FILE", tmp_path / "final_model_settings.json")
     monkeypatch.setattr(config, "SETTINGS_HASH_FILE", tmp_path / "final_model_settings.sha256")
@@ -131,7 +131,7 @@ def _study_with_a_chosen_model(data):
     return study
 
 
-def test_test_set_is_locked_until_settings_are_frozen(data, sandbox):
+def test_test_set_is_locked_until_settings_are_frozen(data, temp_outputs):
     study = _study_with_a_chosen_model(data)
     assert study.X_test is None and study.y_test is None
     with pytest.raises(RuntimeError, match="locked"):
@@ -140,7 +140,7 @@ def test_test_set_is_locked_until_settings_are_frozen(data, sandbox):
         study.log_test_use("should fail")
 
 
-def test_test_set_opens_after_freezing_and_every_use_is_logged(data, sandbox):
+def test_test_set_opens_after_freezing_and_every_use_is_logged(data, temp_outputs):
     study = _study_with_a_chosen_model(data)
     digest = study.freeze_final_settings()
     frozen = json.loads(config.SETTINGS_FILE.read_text())
@@ -153,7 +153,7 @@ def test_test_set_opens_after_freezing_and_every_use_is_logged(data, sandbox):
     assert "final evaluation" in log and "post-hoc analysis" in log
 
 
-def test_editing_the_frozen_settings_keeps_the_test_set_locked(data, sandbox):
+def test_editing_the_frozen_settings_keeps_the_test_set_locked(data, temp_outputs):
     study = _study_with_a_chosen_model(data)
     study.freeze_final_settings()
     edited = json.loads(config.SETTINGS_FILE.read_text())
@@ -163,7 +163,7 @@ def test_editing_the_frozen_settings_keeps_the_test_set_locked(data, sandbox):
         study.open_test_set("should fail")
 
 
-def test_a_different_model_in_memory_keeps_the_test_set_locked(data, sandbox):
+def test_a_different_model_in_memory_keeps_the_test_set_locked(data, temp_outputs):
     study = _study_with_a_chosen_model(data)
     study.freeze_final_settings()
     study.threshold = 0.3                       # e.g. someone re-tunes the threshold after freezing

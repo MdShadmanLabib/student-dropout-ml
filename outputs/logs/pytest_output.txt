@@ -1,6 +1,6 @@
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
-rootdir: /tmp/work/student-dropout-ml
+rootdir: /tmp/student-dropout-ml
 configfile: pyproject.toml
 testpaths: tests
 plugins: anyio-4.15.1, platformdirs-4.13.5
@@ -30,4 +30,4 @@ tests/test_pipeline.py::test_every_pipeline_fits_and_predicts_probabilities[Rand
 tests/test_pipeline.py::test_every_pipeline_fits_and_predicts_probabilities[HistGB] PASSED [ 95%]
 tests/test_pipeline.py::test_preprocessing_is_fitted_on_training_data_only PASSED [100%]
 
-============================== 23 passed in 5.55s ==============================
+============================== 23 passed in 6.01s ==============================
