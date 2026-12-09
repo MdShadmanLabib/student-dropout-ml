@@ -5,7 +5,6 @@
 ![pytest: 23 passed](https://img.shields.io/badge/pytest-23%20passed-2EA043)
 ![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-1F6FEB)
 
-Supervised machine-learning coursework (CMP6202, BSc Computer Science, Birmingham City University) by **MD Shadman Labib**.
 
 **Question:** at the end of a student's **first semester**, can a model flag the students who will eventually
 **drop out**, early enough for a university **student-support / retention team** to intervene?
